@@ -3,14 +3,15 @@ Hackathon Website Documentation
 Table of Contents
 -----------------
 * [[Home]]
-  * About
-* [Build Instructions](build-instructions.md)
-  * [Development](build-instructions.md#development)
-  * [Deployment](build-instructions.md#deployment)
-* [Development System Architecture]
-* [Production System Architecture]
-* [Styles and Conventions](styles.md)
-  * [Adding Logos](styles.md#adding-logos)
+  * [[About|home#about]]
+* [[Build Instructions]]
+  * [[Development|build-instructions#development]]
+  * [[Deployment|build-instructions#deployment]]
+* [[System Architectures]]
+  * [[Development|system-architectures#development]]
+  * [[Production|system-architectures#production]]
+* [[Styles and Conventions|styles]]
+  * [[Adding Logos|styles#adding-logos]]
 
 About
 -----
