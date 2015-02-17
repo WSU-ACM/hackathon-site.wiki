@@ -70,7 +70,7 @@ To do this, run the following in the directory of the hackathon-api-server sourc
 ```
 sudo npm link
 ```
-Then, in this repo run
+Then, in the site repo run
 ```
 npm link hackathon-api-server
 ```
