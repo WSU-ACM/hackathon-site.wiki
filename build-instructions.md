@@ -1,5 +1,6 @@
 Build Instructions
 ==================
+All of the following instructions assume you're on a Linux system. If you're on any other system, good luck!  
 
 Development
 -----------
