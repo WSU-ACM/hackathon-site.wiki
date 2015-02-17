@@ -29,4 +29,4 @@ in ```/var/www/hackathon-site``` at ```/``` and
 For requests to the ```/api``` path, a proxy is configured within Nginx that 
 forwards the requests to the API server. All configurations are set in
 ```/etc/nginx/sites-available/hackathon``` and mirrored in the hackathon-site
-repo at ```nginx-config/hackathon```.
+repo at [```nginx-config/hackathon```](https://github.com/WSU-ACM/hackathon-site/blob/master/nginx-config/hackathon).
