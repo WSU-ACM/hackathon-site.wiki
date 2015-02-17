@@ -1,5 +1,6 @@
 Hackathon Website Documentation
 ===========================
+This is the documentation for the WSU Hackathon website. The only rule here is that if you add a section, add it to the table of contents in the sidebar.
 
 About
 -----
