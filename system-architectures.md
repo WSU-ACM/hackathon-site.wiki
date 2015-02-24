@@ -22,6 +22,7 @@ itself. Requests work as follows:
 
 Production
 ----------
+### Nginx
 Nginx, choosen for its high performance and reliability, is what powers
 hackathon.eecs.wsu.edu:80. Nginx directly serves the files
 in ```/var/www/hackathon-site``` at ```/``` and 
@@ -30,3 +31,6 @@ For requests to the ```/api``` path, a proxy is configured within Nginx that
 forwards the requests to the API server. All configurations are set in
 ```/etc/nginx/sites-available/hackathon``` and mirrored in the hackathon-site
 repo at [```nginx-config/hackathon```](https://github.com/WSU-ACM/hackathon-site/blob/master/nginx-config/hackathon).
+
+### API Server
+The API server is implemented in Node.js. On the server, the daemon runs under the user _hackathon-api-server_. [An init script](https://github.com/WSU-ACM/hackathon-api-server/blob/master/conf/init.d/hackathon-api-server) has been created so that the daemon can run as a system service and will do smart things like automatically start on system boot. This can be manipulated through the command ```sudo service hackathon-api-server <help-for-commands>```. The api-server will by default launch two times the number of processes as there are cpu cores available on the server and relaunch those processes if any of them crash.
