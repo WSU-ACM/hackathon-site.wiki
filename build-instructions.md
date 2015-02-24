@@ -78,6 +78,17 @@ Then, in the site repo run
 npm link hackathon-api-server
 ```
 
+### API Server
+Note that just running the api server isn't very typical currently. Typically you'll want to do the full setup as explained above, but for those that wish to play around with only the api server, this is how you do it. First off, if you haven't set up Node.js already follow steps 1 and 2 above. The api-server is implemented entirely in Node.js so when that's complete run:
+```npm install```
+Next you'll want to download some sample images so you'll want to run:
+```bin/seed-hosted-images.sh```
+Then setup the config file:
+```cp conf/sample-api-server-config.json conf/config.json```
+And modify it to include the eventbrite keys.
+Lastly, to run it execute:
+```bin/production-server.js```
+Because you're not running it as root it will know to not fork off a child and sit nicely in your terminal.
 
 Deployment
 -----------
@@ -85,4 +96,10 @@ So you've made your changes and think you're ready to deploy? If you have a user
 account on the server, this is as easy as running ```./deploy.sh```. Just enter
 your user name and it will do the rest. To make your life easier, it's
 recommended to have public key ssh authentication set up.  
-For any changes to the api server, ssh into the server and go to its directory at ```/opt/hackathon-api-server```. There the git repo sits and you'll have to do a pull. Restarting the server hasn't been fully set up yet as we need to install systemd on the server so that writing the service isn't so damn complicated. So you'll have to do a manual restart by finding the process, killing it, and running ```sudo node /opt/hackathon-api-server/bin/production-server.js```. Remember to kill the root process (a hint: it's the only process running as root!) as killing the subprocesses will simply cause the root process to respawn them.
+
+### API Server
+For any changes to the api server, ssh into the server and go to its directory at ```/opt/hackathon-api-server```. There the git repo sits and you'll have to do a pull. Because Linux sticky bits suck you may have to run
+```sudo chmod -R g+w ./```
+to get a pull to actually work. Please don't pull as root because you'll be perpetuating the issue. An init daemon has been installed so now all you'll have to do is run
+```sudo service hackathon-api-server reload```
+and you'll be good to go.
