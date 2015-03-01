@@ -112,9 +112,10 @@ recommended to have public key ssh authentication set up.
 ### API Server
 For any changes to the api server, ssh into the server and go to its directory at ```/opt/hackathon-api-server```. There the git repo sits and you'll have to do a pull. Because Linux sticky bits suck you may have to run:
 ```
+sudo chown -R :web ./
 sudo chmod -R g+w ./
 ```
-to get a pull to actually work. Please don't pull as root because you'll be perpetuating the issue and make a ```sudo chown -R :web ./``` necessary. An init daemon has been installed so now all you'll have to do is run
+to get a pull to actually work. An init daemon has been installed so now all you'll have to do is run
 ```
 sudo service hackathon-api-server reload
 ```
