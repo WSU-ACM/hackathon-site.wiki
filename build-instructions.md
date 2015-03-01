@@ -37,7 +37,8 @@ For those that have cloned the repo for the first time.
 4. Grab the dependencies. This may occasionally have to be rerun as we update
   the site and add additional dependencies. Currently the system package 
   ```libvips-dev``` needs to also be installed. This is because of 
-  [gulp-sharp](https://www.npmjs.com/package/gulp-sharp).
+  [gulp-sharp](https://www.npmjs.com/package/gulp-sharp). I apologize if it
+  asks to install Firefox along with it.  
   ```
   ./install-deps.sh
   ```
