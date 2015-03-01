@@ -1,6 +1,6 @@
 Build Instructions
 ==================
-All of the following instructions assume you're on a Linux system. If you're on any other system, good luck!  
+All of the following instructions assume you're on a Linux system and have been tested under Ubuntu. If you're on OSX or Windows, good luck!  
 
 Development
 -----------
