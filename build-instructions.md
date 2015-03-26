@@ -95,7 +95,7 @@ Then setup the config file:
 cp conf/sample-api-server-config.json conf/config.json
 ``` 
 
-And modify it to include the eventbrite keys.
+And modify the config to include the eventbrite keys.  
 Lastly, to run it execute:
 ```
 bin/production-server.js
