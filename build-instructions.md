@@ -28,7 +28,7 @@ For those that have cloned the repo for the first time.
   sudo npm install gulp -g
   ```
 
-3. Install ruby. Most people use [RVM](rvm.io) to do that.
+3. Install ruby. Most people use [RVM](https://rvm.io) to do that.
   It's also important in ruby to install the bundler package with
   ```
   gem install bundler
