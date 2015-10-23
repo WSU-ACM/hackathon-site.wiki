@@ -10,7 +10,7 @@ Next [install docker-compose](https://docs.docker.com/compose/install/). You can
 the below commands super simple.
 
 Congrats! You're all set!
-Now, all you'll ever need is the following two commands:
+Now, all you'll ever need is the following commands:
 ```sh
 ./docker-run make -C tools clean  ## Do this when the build is misbehaving
 ./docker-run tools/serve.sh       ## Start the dev server at http://localhost:3030
