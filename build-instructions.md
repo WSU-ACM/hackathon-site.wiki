@@ -1,72 +1,30 @@
 Build Instructions
 ==================
-All of the following instructions assume you're on a Linux system and have been tested under Ubuntu. If you're on OSX or Windows, good luck!  
+All of the following instructions assume you're on a Linux system and have been tested under Ubuntu. OS X and Windows should work if Docker behaves.  
 
 Development
 -----------
-#### Short Story
-If you've installed and configured everything, generally all you'll need is 
-these two commands:
+#### Install
+If you don't already have Docker. Go [install Docker](https://docs.docker.com/installation/).
+Next [install docker-compose](https://docs.docker.com/compose/install/). You can do everything without docker-compose, but docker-compose makes managing your docker containers and 
+the below commands super simple.
+
+Congrats! You're all set!
+Now, all you'll ever need is the following two commands:
 ```sh
-./install-deps.sh  ## Grab any missing dependencies
-./serve.sh         ## Start the dev server at http://localhost:3030
+./docker-run make -C tools clean  ## Do this when the build is misbehaving
+./docker-run tools/serve.sh       ## Start the dev server at http://localhost:3030
+./docker-run tools/deploy.sh      ## Deploy the code into production
 ```
-#### Long Story
-For those that have cloned the repo for the first time.
-
-1. Install Node.js and npm. This will be dependant upon your system. Note that for
-  those new to node on Debian systems, the nodejs-legacy package
-  will probably be required. It's also probably worthwhile to update npm to
-  the most latest version with:
-  ```
-  sudo npm install npm -g
-  ```
-  and then reload your shell.
-
-2. Install gulp.
-  ```
-  sudo npm install gulp -g
-  ```
-
-3. Install ruby. Most people use [RVM](https://rvm.io) to do that.
-  It's also important in ruby to install the bundler package with
-  ```
-  gem install bundler
-  ```
-
-4. Grab the dependencies. This may occasionally have to be rerun as we update
-  the site and add additional dependencies. Currently the system package 
-  ```libvips-dev``` needs to also be installed. This is because of 
-  [gulp-sharp](https://www.npmjs.com/package/gulp-sharp). I apologize if it
-  asks to install Firefox along with it.  
-  ```
-  ./install-deps.sh
-  ```
-
-5. Configure the API server. Start with the file at 
-[```node_modules/hackathon-api-server/conf/sample-api-server-config.json```](https://github.com/WSU-ACM/hackathon-api-server/blob/master/conf/sample-api-server-config.json)
-  and copy it to ```api-server-config.json```.
-  Fill in the Eventbrite eventId and
-  oathToken params with suitable values. After setting up the config,
-  you'll need to grab some images to put in your hosted-images directory.
-  This can be done simply enough by running
-  ```
-  node_modules/hackathon-api-server/bin/seed-hosted-images.sh
-  ```
-
-6. At this point, building and serving is as easy as calling
-  ```
-  ./serve.sh
-  ```
-  This script will build and copy the assets into a
-  directory called ```build```. From there they will be served at the address
-  [http://localhost:3030](http://localhost:3030). The build will automatically 
-  be rerun as you make
-  file changes and all you'll have to do is refresh your web page =)
-  To only do a build with no file
-  watching or serving, run ```jekyll build```.
+#### Not recommended Docker-less install
+Can't run Docker for some reason? You can do a Docker-less install. It does require
+a lot more work. To do it, run step by step through the commands listed in the
+[Dockerfile](https://github.com/WSU-ACM/hackathon-site/blob/master/tools/Dockerfile).
+It may not work for all distros. Then you can run everything natively and not
+bother having to prefix commands with `./docker-run`.
 
 ***Bonus:***  
+Only works on Docker-less installs! We still need to port the api server into Docker.
 If you've downloaded the source for the
 [api server](https://github.com/WSU-ACM/hackathon-api-server) you can have npm
 directly link into it so you don't continually have to be pushing code around.
@@ -106,7 +64,7 @@ Because you're not running it as root it will know to not fork off a child and s
 Deployment
 -----------
 So you've made your changes and think you're ready to deploy? If you have a user
-account on the server, this is as easy as running ```./deploy.sh```. Just enter
+account on the server, this is as easy as running ```./docker-run tools/deploy.sh```. Just enter
 your user name and it will do the rest. To make your life easier, it's
 recommended to have public key ssh authentication set up.  
 
