@@ -5,9 +5,13 @@ All of the following instructions assume you're on a Linux system and have been 
 Development
 -----------
 #### Install
-If you don't already have Docker. Go [install Docker](https://docs.docker.com/installation/).
+1. If you don't already have Docker. Go [install Docker](https://docs.docker.com/installation/). Knowledge is of Docker is highly recommended when working on this. Of course you can also feel free to complain to [@dylanPowers](https://github.com/dylanPowers).
 
-Now run `./docker-build` and wait patiently. Congrats! You're all set!
+2. Create a file named `api-server/fb-client-secret` and stick the Facebook app secret for WSU Hackathon Picture Loader in it. Ask [@dylanPowers](https://github.com/dylanPowers) for access. Don't feel like doing this step? The app will work fine, but pictures will fail to show up.
+
+3. Now run `./docker-build` and wait patiently. 
+
+Congrats! You're all set!
 Now, all you'll ever need is the following commands:
 ```sh
 ./docker-build                    ## Run anytime changes are made to the Dockerfile
