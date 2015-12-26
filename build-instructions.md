@@ -7,7 +7,7 @@ Development
 #### Install
 If you don't already have Docker. Go [install Docker](https://docs.docker.com/installation/).
 
-Now run `./docker-build`. Congrats! You're all set!
+Now run `./docker-build` and wait patiently. Congrats! You're all set!
 Now, all you'll ever need is the following commands:
 ```sh
 ./docker-build                    ## Run anytime changes are made to the Dockerfile
