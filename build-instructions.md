@@ -18,7 +18,7 @@ Now, all you'll ever need is the following commands:
 ./docker-run make -C tools clean  ## Do this when the build is misbehaving
 ./docker-run tools/serve.sh       ## Start the dev server at http://localhost:4000
 ./docker-run tools/deploy.sh      ## Deploy the code into production
-./docker-run                      ## Run bash and figure out what the is going on
+./docker-run                      ## Run bash and figure out what is going on
 ```
 #### Not recommended Docker-less install
 Can't run Docker for some reason? You can do a Docker-less install. It does require
