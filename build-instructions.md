@@ -5,6 +5,7 @@ All of the following instructions assume you're on a Linux system and have been 
 Development
 -----------
 1. Install the Node package manager (npm): ```sudo apt install npm```
+2. Install the Grunt build manager: ```sudo npm install -g grunt```
 
 Deployment
 -----------
