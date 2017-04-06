@@ -9,7 +9,4 @@ Development
 
 Deployment
 -----------
-So you've made your changes and think you're ready to deploy? If you have a user
-account on the server, this is as easy as running `./docker-run tools/deploy.sh`. Just enter
-your user name and it will do the rest. To make your life easier, it's
-recommended to have public key ssh authentication set up.
+You need to have a user account on the LUG machines and permission to the ACM folder first, but then you can run the deploy script. 
